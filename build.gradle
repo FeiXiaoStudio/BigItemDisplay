@@ -84,3 +84,11 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+// Package the license scope and attribution with the mod.
+tasks.named('jar', Jar) {
+    from('LICENSE-SCOPE.md') { into 'META-INF/BigItemDisplay' }
+    from('ASSET-LICENSE.txt') { into 'META-INF/BigItemDisplay' }
+    from('THIRD_PARTY_NOTICES.md') { into 'META-INF/BigItemDisplay' }
+    from('THIRD_PARTY_LICENSES') { into 'META-INF/BigItemDisplay/THIRD_PARTY_LICENSES' }
+}
