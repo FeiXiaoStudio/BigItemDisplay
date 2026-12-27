@@ -101,10 +101,13 @@ publishing {
 	}
 }
 
-// Package the license scope and attribution with the mod.
-tasks.named('jar', Jar) {
-    from('LICENSE-SCOPE.md') { into 'META-INF/BigItemDisplay' }
-    from('ASSET-LICENSE.txt') { into 'META-INF/BigItemDisplay' }
-    from('THIRD_PARTY_NOTICES.md') { into 'META-INF/BigItemDisplay' }
-    from('THIRD_PARTY_LICENSES') { into 'META-INF/BigItemDisplay/THIRD_PARTY_LICENSES' }
+// Keep relative links valid in both the installable mod and the sources archive.
+['jar', 'sourcesJar'].each { archiveTask ->
+    tasks.named(archiveTask, Jar) {
+        from('LICENSE') { into 'META-INF/BigItemDisplay' }
+        from('ASSET-LICENSE.txt') { into 'META-INF/BigItemDisplay' }
+        from('LICENSE-SCOPE.md') { into 'META-INF/BigItemDisplay' }
+        from('THIRD_PARTY_NOTICES.md') { into 'META-INF/BigItemDisplay' }
+        from('THIRD_PARTY_LICENSES') { into 'META-INF/BigItemDisplay/THIRD_PARTY_LICENSES' }
+    }
 }
